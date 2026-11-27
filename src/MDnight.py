@@ -22,7 +22,7 @@ def process(vault: str, model: str = typer.Option(DEFAULT_MODEL, "--model", "-m"
     if model not in MODEL_CONFIGS:
         print(model + " is not a configured model. Use another one or add it in models.yaml.")
         sys.exit(1)
-    p.process_indiv(Path(vault), model)
+    p.process_indiv(vault, model)
 
 
 @app.command()
@@ -50,17 +50,15 @@ def list_vaults() -> None:
 
 @app.command()
 def add_vault(name: str, path: str) -> None:
+    if name not in VAULTS: VAULTS[name] = {}
     VAULTS[name]["path"] = Path(path)
     temp = {}
     for v in VAULTS:
+        temp[v] = VAULTS[v].copy()
         temp[v]["path"] = str(VAULTS[v]["path"])
-        if "exclude" in VAULTS[v]:
-            temp[v]["exclude"] = VAULTS[v]["exclude"]
     with open(VAULTS_FILE, "w") as f:
         f.write(yaml.dump(temp))
 
-
-# TODO: add review command, change prompt to more parsable and make a list for latest edit
 
 if __name__ == "__main__":
     app()

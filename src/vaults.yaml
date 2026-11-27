@@ -1,4 +1,4 @@
 test:
-  path: "/Users/davidzjx/Documents/Projects/MDnight/test_vault"
   exclude:
-    - "excluded"
+  - excluded
+  path: /Users/davidzjx/Documents/Projects/MDnight/test_vault

@@ -1,6 +1,7 @@
 from pathlib import Path
 
 import yaml
+from openai.resources.beta.agents import Vaults
 
 # for quick changes
 oai = ("gpt-6-luna", "https://api.openai.com/v1")
@@ -33,6 +34,7 @@ SERVER_CONFIGS = {
 with open(VAULTS_FILE, "r") as f:
     temp = yaml.safe_load(f.read())
     for v in temp:
+        VAULTS[v] = temp[v].copy()
         VAULTS[v]["path"] = Path(temp[v]["path"])
 with open(MODELS_FILE, "r") as f:
     MODEL_CONFIGS = yaml.safe_load(f.read())
