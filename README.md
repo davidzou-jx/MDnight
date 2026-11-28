@@ -103,7 +103,8 @@ Also if you just want to test the local inference, I'd advise either having a lo
 
 ## Roadmap
 - [x] Ability to exclude certain folders within a vault from processing
-- [x] Review command, which aggregates the notes of all files 
+- [x] Review command, which aggregates the notes of all files
+- [ ] Make the cloud inference a more relevant option
 - [ ] Customizable instruction prompt
 - [ ] Only processing changes since last run
 - [ ] Support for non-Markdown formats

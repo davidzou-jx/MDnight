@@ -7,7 +7,7 @@ oai = ("gpt-6-luna", "https://api.openai.com/v1")
 ds = ("deepseek-flash", "https://api.deepseek.com")
 gem = ("gemini-3.5-flash-lite", "https://generativelanguage.googleapis.com/v1beta/openai")  # or gemini-3.8-flash
 
-CLOUD_TESTING = False
+CLOUD_TESTING = True
 TEST_MODEL = gem[0]
 TEST_ENDPOINT = gem[1]
 TEST_KEY_NAME = "GEMINI_KEY"  # The name of the enviornment variable containing the API key
@@ -35,9 +35,10 @@ REVIEW_FILE = "notes.json"
 VAULTS = {}
 with open(VAULTS_FILE, "r") as f:
     vault_str = yaml.safe_load(f.read())
-    for vault in vault_str:
-        VAULTS[vault] = vault_str[vault].copy()
-        VAULTS[vault]["path"] = Path(vault_str[vault]["path"])
+    if vault_str is not None:
+        for vault in vault_str:
+            VAULTS[vault] = vault_str[vault].copy()
+            VAULTS[vault]["path"] = Path(vault_str[vault]["path"])
 with open(MODELS_FILE, "r") as f:
     MODEL_CONFIGS = yaml.safe_load(f.read())
 with open(PROMPT_FILE, "r") as f:

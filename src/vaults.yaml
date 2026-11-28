@@ -1,4 +1,0 @@
-test:
-  exclude:
-    - excluded
-  path: /Users/davidzjx/Documents/Projects/MDnight/test_vault

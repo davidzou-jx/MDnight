@@ -1,5 +1,6 @@
 import json
 import sys
+import textwrap
 
 import typer
 
@@ -42,7 +43,7 @@ def review(vault: str) -> None:
         reviews = json.load(f)
     for r in reviews:
         print(r + ": ")
-        print("\t" + reviews[r])
+        print(textwrap.indent(reviews[r], "    "))
 
 
 @app.command()
