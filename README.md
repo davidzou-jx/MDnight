@@ -6,18 +6,10 @@ Clean up your Obsidian notes overnight with LLMs, for free.
 
 The goal is to build a CLI which runs overnight that can keep the notes in an Obsidian vault clean, no matter how messy the notetaker is during the day.
 
-## MVP
+## How It Works
 
-A working CLI, which can work overnight starting from one command. It should only process new and changed files, and read and write directly from the Obsidian vault. 
-
-## Plans
-
-- Customizable instruction prompt
-- Only processing changes since last run
-- Support for non-Markdown formats
-- Throttling inference to reduce heat
-- Confidence levels and warnings for certain changes
-- Linking between files
+This is a Python-based CLI which uses the git repos of the configured vaults to find changed files, then runs them through an LLM hosted by a local llama.cpp server to get the edited text, which is written back into the vault, and after everything is edited, a git commit is made.
+![[/Users/davidzjx/Documents/Projects/MDnight/hw9_planning/sys-diagram.png]]
 
 ## Tech Stack
 
@@ -25,14 +17,57 @@ A working CLI, which can work overnight starting from one command. It should onl
 - Markdown: well known syntax, versatile enough. Note storage format of Obsidian
 - llama.cpp server: local inference, very customizable
 - OpenAI-style API: llama servers use this, also makes it easier to swap in other models for testing since they’re just gonna be making the same API calls with a different endpoint.
-- Bash: probably needed at some point, since I’m using a decent number of command line tools and interacting with files
 - Local models: (no need for the speed of MoEs, but streaming weights from SSD is probably too slow)
 	- Qwen3.8 27B (Q3/4): probably best model runnable locally, a bit slow but that doesn’t matter. Easy to switch to Qwen4 when that comes out.
 	- Qwen3.5 9B/Gemma 4 12B (Q4/6): models with smaller footprints, worth testing in case performance is not significantly worse.
 	- I lowkey kinda wanna experiment with streaming a larger MoE from SSD since speed doesn’t matter and the kinda knowledge task that this is could really benefit from a larger model with more knowledge, but that’s really unnecessary and an inference thing anyways.
 - Python: easy to write scripts, lots of libraries, I know the language, performance doesn’t matter.
-	- Typer: should be good for building simple CLIs
+	- Typer: good for building simple CLIs
 	- OpenAI: more easily make API calls, since I’m using llama serve
-	- Requests: might be needed? I think oai handles it though.
 - Git: can be used to track new/changed files between runs of the program
 - JSON: probably just some JSON log in addition to track progress in case of interruption
+
+## Setup
+
+Clone the repo.
+
+### Inference Setup
+
+#### Local
+
+Download a .gguf LLM if you don't have one. Qwen3.5 2B is fast and should run on basically everything, even if the quality is not great. https://huggingface.co/unsloth/Qwen3.5-2B-GGUF?show_file_info=Qwen3.5-2B-UD-Q8_K_XL.gguf
+
+If you're using 2B, just replace the path in models.yaml with whereever the .gguf for your download is. (Absolute paths please, this is passed directly to llama)
+
+Otherwise, just make your own entry. It's just a name, the .gguf path, and config options for the server. You can search them up, use the name with two dashes in front.
+
+#### Cloud API
+
+Create a .env under the MDnight directory with the API key as a env variable.
+In consts.py:
+- Set CLOUD_TESTING to True
+- Change TEST_MODEL and TEST_ENDPOINT to whichever you want to use (some examples for GPT, Gemini, and DeepSeek are configured)
+- Set the TEST_KEY_NAME to the env variable name
+
+### Vault Setup
+
+
+
+## Notes
+
+There should be a commit containing "MDnight" in every repo before the script starts. This is to make sure that it doesn't go over all 50 thousand files in the vault, only what changed since a point you define.
+
+
+
+## Roadmap
+- [x] Ability to exclude certain folders within a vault from processing
+- [x] Review command, which aggregates the notes of all files 
+- [ ] Customizable instruction prompt
+- [ ] Only processing changes since last run
+- [ ] Support for non-Markdown formats
+- [ ] Throttling inference to reduce heat
+- [ ] Confidence levels and warnings for certain changes
+- [ ] Linking between files
+
+## Demo
+

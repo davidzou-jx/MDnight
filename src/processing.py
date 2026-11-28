@@ -39,15 +39,16 @@ def process_vault(vault: str, model: str):
             f.write(new)
         # no need for context reset, llama is stateless and manages memory itself
         reviews = populate_review(file, new, reviews)
+        print(file + " done")
     with open(vault / REVIEW_FILE, "w") as f:
-        json.dump(reviews, f)
+        json.dump(reviews, f, indent=4)
     make_commit(vault, COMMIT_STR + ": after edits at " + dt.now().strftime("%Y-%m-%d"), changed)
 
 
 def process_all(model: str):
     if not CLOUD_TESTING: start_server(model)
     for vault in VAULTS:
-        process_vault(VAULTS[vault]["path"], model)
+        process_vault(vault, model)
     if not CLOUD_TESTING: end_server()
 
 
@@ -67,7 +68,7 @@ def get_notes(text: str):
             continue
         if found:
             if l.startswith("> "):
-                result += l[2:]
+                result += l[2:] + "\n"
             else:
                 break
     if not found:

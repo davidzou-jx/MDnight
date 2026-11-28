@@ -27,7 +27,7 @@ def process(vault: str, model: str = typer.Option(DEFAULT_MODEL, "--model", "-m"
 
 @app.command()
 def review(vault: str) -> None:
-    vault = Path(vault)
+    vault = Path(VAULTS[vault]["path"])
     print("Vault: " + str(vault) + "\n")
     with open(vault / REVIEW_FILE, "r") as f:
         reviews = json.load(f)

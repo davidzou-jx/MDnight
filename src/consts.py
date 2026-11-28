@@ -8,7 +8,7 @@ oai = ("gpt-6-luna", "https://api.openai.com/v1")
 ds = ("deepseek-flash", "https://api.deepseek.com")
 gem = ("gemini-3.5-flash-lite", "https://generativelanguage.googleapis.com/v1beta/openai")  # or gemini-3.8-flash
 
-CLOUD_TESTING = False
+CLOUD_TESTING = True
 TEST_MODEL = gem[0]
 TEST_ENDPOINT = gem[1]
 TEST_KEY_NAME = "GEMINI_KEY"
