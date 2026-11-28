@@ -29,35 +29,68 @@ This is a Python-based CLI which uses the git repos of the configured vaults to 
 
 ## Setup
 
-Clone the repo.
+### Project and Dependency Setup
+
+Make sure llama.cpp 1.1.0, Python 3.15.2, and git 2.56.1 are installed (you probably don't need the newest versions since everything is built on basic functionality but just in case): 
+
+```
+brew install llama.cpp python@3.15 git
+```
+
+
+Clone the repo, CD to the project directory, and run:
+```
+python3.15 -m venv .venv 
+source .venv/bin/activate
+pip3 install -r requirements.txt
+alias mdnight="python3 src/MDnight.py"
+```
 
 ### Inference Setup
 
 #### Local
 
-Download a .gguf LLM if you don't have one. Qwen3.5 2B is fast and should run on basically everything, even if the quality is not great. https://huggingface.co/unsloth/Qwen3.5-2B-GGUF?show_file_info=Qwen3.5-2B-UD-Q8_K_XL.gguf
+Download a `.gguf` LLM if you don't have one. Qwen3.5 2B is fast and should run on basically everything, even if the quality is not great. https://huggingface.co/unsloth/Qwen3.5-2B-GGUF?show_file_info=Qwen3.5-2B-UD-Q8_K_XL.gguf
 
-If you're using 2B, just replace the path in models.yaml with whereever the .gguf for your download is. (Absolute paths please, this is passed directly to llama)
+If you're using 2B, just replace the path in `models.yaml` with whereever the `.gguf` for your download is. (Absolute paths please, this is passed directly to llama)
 
-Otherwise, just make your own entry. It's just a name, the .gguf path, and config options for the server. You can search them up, use the name with two dashes in front.
+Otherwise, just make your own entry. It's just a name, the `.gguf` path, and config options for the server. You can search them up, use the name with two dashes in front.
+
+Set `LOCAL_TESTING` to `False`
 
 #### Cloud API
 
-Create a .env under the MDnight directory with the API key as a env variable.
-In consts.py:
-- Set CLOUD_TESTING to True
-- Change TEST_MODEL and TEST_ENDPOINT to whichever you want to use (some examples for GPT, Gemini, and DeepSeek are configured)
-- Set the TEST_KEY_NAME to the env variable name
+Create a `.env` under the MDnight directory with the API key as a env variable.
+In `consts.py`:
+- Set `CLOUD_TESTING` to `True`
+- Change `TEST_MODEL` and `TEST_ENDPOINT` to whichever you want to use (some examples for GPT, Gemini, and DeepSeek are configured)
+- Set the `TEST_KEY_NAME` to the env variable name
 
 ### Vault Setup
 
+Download a demo folder at https://purdue0-my.sharepoint.com/:f:/g/personal/zou268_purdue_edu/IgBJpTvHn-eHS55bntObjYPvAVYcaacC7TtABroD_Hzm3fU?e=arswoz
 
+This was AI-generated because I didn't want to use my own notes, but I did not use AI for code. The test folder has files at various states, and should be decently representative of a real notes vault.
+
+Run `mdnight add-vault test [INSERT ABSOLUTE FILE PATH]` to the base directory of the folder to track it.
+
+Run `mdnight exclude test exclude` to add the exclude subdirectory to the exclusion list.
+
+Make sure there are no nonexistant vaults in `vaults.yaml`.
+
+### Running and Testing
+
+Use `mdnight process-all --model [INSERT MODEL NAME]` to process the configured vault(s). Defaults to `qwen2b` by default (without the model option). If `CLOUD_TESTING` is `True`, the model here doesn't matter.
+
+`mdnight process [INSERT VAULT NAME]` can be used to only edit a specific vault.
+
+Please use a model you actually have installed. Otherwise llama.cpp just won't start.
+
+Use `mdnight review test` to see the notes left by the editor, listed by file. 
 
 ## Notes
 
 There should be a commit containing "MDnight" in every repo before the script starts. This is to make sure that it doesn't go over all 50 thousand files in the vault, only what changed since a point you define.
-
-
 
 ## Roadmap
 - [x] Ability to exclude certain folders within a vault from processing

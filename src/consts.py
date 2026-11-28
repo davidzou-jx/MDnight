@@ -25,7 +25,7 @@ REVIEW_FILE = "notes.json"
 
 SERVER_PORT = 9931
 
-DEFAULT_MODEL = "qwen9b"
+DEFAULT_MODEL = "qwen2b"
 WEIGHTS_BASE_PATH = "/Users/davidzjx/.cache/huggingface/hub/"
 # note for configs, use full option names (the ones with --)
 SERVER_CONFIGS = {

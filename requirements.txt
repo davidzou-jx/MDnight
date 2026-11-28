@@ -1,0 +1,5 @@
+GitPython==3.2.1
+openai==3.46.0
+python-dotenv==1.2.4
+PyYAML==6.0.4
+typer==0.29.2
