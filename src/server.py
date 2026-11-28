@@ -6,6 +6,9 @@ global server
 
 
 def construct_command(model: str) -> list[str]:
+    """
+    Constructs the llama launch command for the given model
+    """
     cmd = ["llama", "serve"]
     cmd.append("-m")
     cmd.append(MODEL_CONFIGS[model]["weights"])

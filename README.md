@@ -90,7 +90,7 @@ Use `mdnight review test` to see the notes left by the editor, listed by file.
 
 ## Notes
 
-There should be a commit containing "MDnight" in every repo before the script starts. This is to make sure that it doesn't go over all 50 thousand files in the vault, only what changed since a point you define.
+There should be a commit containing "MDnight" in every repo before the script starts. This is to make sure that it doesn't go over all 50 thousand files in the vault, only what changed since a point you define to give more flexibility.
 
 ## Roadmap
 - [x] Ability to exclude certain folders within a vault from processing
