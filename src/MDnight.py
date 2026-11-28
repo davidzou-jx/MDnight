@@ -59,6 +59,21 @@ def add_vault(name: str, path: str) -> None:
     with open(VAULTS_FILE, "w") as f:
         f.write(yaml.dump(temp))
 
+@app.command()
+def exclude(vault: str, path: str) -> None:
+    if vault not in VAULTS:
+        print(vault + "is not an added vault. Add it using add-vault or edit vaults.yaml")
+    if "exclude" in VAULTS[vault]:
+        VAULTS[vault]["exclude"].append(path)
+    else:
+        VAULTS[vault]["exclude"] = [path]
+    temp = {}
+    for v in VAULTS:
+        temp[v] = VAULTS[v].copy()
+        temp[v]["path"] = str(VAULTS[v]["path"])
+    with open(VAULTS_FILE, "w") as f:
+        f.write(yaml.dump(temp))
+
 
 if __name__ == "__main__":
     app()
