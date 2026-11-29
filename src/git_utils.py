@@ -13,6 +13,8 @@ def changed_files(vault: Path) -> list[str]:
     # finds the latest commit done by the program
     for commit in commits:
         if COMMIT_STR in str(commit.message):
+            if (COMMIT_STR+": before edits") in str(commit.message):
+                continue
             latest = commit
             break
     # to give more flexibility on the starting point for a vault,

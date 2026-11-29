@@ -1,4 +1,7 @@
 import subprocess
+from time import sleep
+from urllib.error import URLError
+from urllib.request import urlopen
 
 from consts import *
 
@@ -25,6 +28,19 @@ def start_server(model: str):
     cmd = construct_command(model)
     global server
     server = subprocess.Popen(cmd)
+
+    for _ in range(15): # 15s to start
+        try:
+            with urlopen(f"http://localhost:{SERVER_PORT}/health", timeout=1) as response:
+                if response.status == 200:
+                    return
+        except (URLError, TimeoutError):
+            pass  # llama is probably still starting
+        sleep(1)
+
+    # probably some issues
+    server.terminate()
+    exit(1)
 
 
 def end_server():

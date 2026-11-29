@@ -9,6 +9,7 @@ The goal is to build a CLI which runs overnight that can keep the notes in an Ob
 ## How It Works
 
 This is a Python-based CLI which uses the git repos of the configured vaults to find changed files, then runs them through an LLM hosted by a local llama.cpp server to get the edited text, which is written back into the vault, and after everything is edited, a git commit is made.
+
 ![[/Users/davidzjx/Documents/Projects/MDnight/hw9_planning/sys-diagram.png]]
 
 ## Tech Stack
@@ -40,6 +41,7 @@ brew install llama.cpp python@3.15 git
 
 Clone the repo, CD to the project directory, and run:
 ```
+git branch demo
 python3.15 -m venv .venv 
 source .venv/bin/activate
 pip3 install -r requirements.txt
@@ -56,7 +58,9 @@ If you're using 2B, just replace the path in `models.yaml` with whereever the `.
 
 Otherwise, just make your own entry. It's just a name, the `.gguf` path, and config options for the server. You can search them up, use the name with two dashes in front.
 
-Set `LOCAL_TESTING` to `False`
+You probably want to lower the reasoning limit too (to ~1-2k), or else it might take *a while*.
+
+Set `CLOUD_TESTING` to `False`
 
 #### Cloud API
 
@@ -68,13 +72,16 @@ In `consts.py`:
 
 ### Vault Setup
 
-Download a demo folder at https://purdue0-my.sharepoint.com/:f:/g/personal/zou268_purdue_edu/IgBJpTvHn-eHS55bntObjYPvAVYcaacC7TtABroD_Hzm3fU?e=arswoz
+Download a demo folder at 
+https://purdue0-my.sharepoint.com/:u:/g/personal/zou268_purdue_edu/IQBYrHSPwW5GS67cnK6Bp33eARkYGRpBE6TyOX1mKqDeSxo?e=ajXlqF
 
 This was AI-generated because I didn't want to use my own notes, but I did not use AI for code. The test folder has files at various states, and should be decently representative of a real notes vault.
 
+> Or make/use your own. If you do this, please make a commit with the message containing "MDnight" (this is the starting point), and change or add a couple of files after.
+
 Run `mdnight add-vault test [INSERT ABSOLUTE FILE PATH]` to the base directory of the folder to track it.
 
-Run `mdnight exclude test exclude` to add the exclude subdirectory to the exclusion list.
+Run `mdnight exclude test excluded` to add the `excluded` subdirectory to the exclusion list.
 
 Make sure there are no nonexistant vaults in `vaults.yaml`.
 
@@ -91,6 +98,8 @@ Use `mdnight review test` to see the notes left by the editor, listed by file.
 ## Notes
 
 There should be a commit containing "MDnight" in every repo before the script starts. This is to make sure that it doesn't go over all 50 thousand files in the vault, only what changed since a point you define to give more flexibility.
+
+Also if you just want to test the local inference, I'd advise either having a low reasoning limit, or just deleting everything except one file in Classes or Inbox, since it might take like half an hour otherwise.
 
 ## Roadmap
 - [x] Ability to exclude certain folders within a vault from processing

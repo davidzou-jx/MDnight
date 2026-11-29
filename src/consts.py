@@ -7,7 +7,7 @@ oai = ("gpt-6-luna", "https://api.openai.com/v1")
 ds = ("deepseek-flash", "https://api.deepseek.com")
 gem = ("gemini-3.5-flash-lite", "https://generativelanguage.googleapis.com/v1beta/openai")  # or gemini-3.8-flash
 
-CLOUD_TESTING = True
+CLOUD_TESTING = False
 TEST_MODEL = gem[0]
 TEST_ENDPOINT = gem[1]
 TEST_KEY_NAME = "GEMINI_KEY"  # The name of the enviornment variable containing the API key
@@ -20,7 +20,8 @@ DEFAULT_MODEL = "qwen2b"
 SERVER_PORT = 9931
 # note for configs, use full option names (the ones with --)
 SERVER_CONFIGS = {
-    "port": str(SERVER_PORT)
+    "port": str(SERVER_PORT),
+    "log-verbosity": "2"
 }
 
 # loads needed constant paths as objects anda configures name for review file
