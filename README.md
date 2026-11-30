@@ -10,7 +10,7 @@ The goal is to build a CLI which runs overnight that can keep the notes in an Ob
 
 This is a Python-based CLI which uses the git repos of the configured vaults to find changed files, then runs them through an LLM hosted by a local llama.cpp server to get the edited text, which is written back into the vault, and after everything is edited, a git commit is made.
 
-![[/Users/davidzjx/Documents/Projects/MDnight/hw9_planning/sys-diagram.png]]
+![System Diagram](hw9_planning/sys-diagram.png)
 
 ## Tech Stack
 
@@ -21,7 +21,6 @@ This is a Python-based CLI which uses the git repos of the configured vaults to 
 - Local models: (no need for the speed of MoEs, but streaming weights from SSD is probably too slow)
 	- Qwen3.8 27B (Q3/4): probably best model runnable locally, a bit slow but that doesn’t matter. Easy to switch to Qwen4 when that comes out.
 	- Qwen3.5 9B/Gemma 4 12B (Q4/6): models with smaller footprints, worth testing in case performance is not significantly worse.
-	- I lowkey kinda wanna experiment with streaming a larger MoE from SSD since speed doesn’t matter and the kinda knowledge task that this is could really benefit from a larger model with more knowledge, but that’s really unnecessary and an inference thing anyways.
 - Python: easy to write scripts, lots of libraries, I know the language, performance doesn’t matter.
 	- Typer: good for building simple CLIs
 	- OpenAI: more easily make API calls, since I’m using llama serve
@@ -41,7 +40,7 @@ brew install llama.cpp python@3.15 git
 
 Clone the repo, CD to the project directory, and run:
 ```
-git branch demo
+git switch --track origin/demo
 python3.15 -m venv .venv 
 source .venv/bin/activate
 pip3 install -r requirements.txt
@@ -72,14 +71,14 @@ In `consts.py`:
 
 ### Vault Setup
 
-Download a demo folder at 
-https://purdue0-my.sharepoint.com/:u:/g/personal/zou268_purdue_edu/IQBYrHSPwW5GS67cnK6Bp33eARkYGRpBE6TyOX1mKqDeSxo?e=ajXlqF
+Download a demo folder [here](https://purdue0-my.sharepoint.com/:u:/g/personal/zou268_purdue_edu/IQBYrHSPwW5GS67cnK6Bp33eARkYGRpBE6TyOX1mKqDeSxo?e=ajXlqF) and unzip it.
 
 This was AI-generated because I didn't want to use my own notes, but I did not use AI for code. The test folder has files at various states, and should be decently representative of a real notes vault.
 
-> Or make/use your own. If you do this, please make a commit with the message containing "MDnight" (this is the starting point), and change or add a couple of files after.
+> Or make/use your own. If you do this, please make a commit with the message containing "MDnight" (this is the starting point), and change or add a couple of tracked files after.
+> It should have a `main` branch (or change `MAIN_GIT_BRANCH` in `consts.py`)
 
-Run `mdnight add-vault test [INSERT ABSOLUTE FILE PATH]` to the base directory of the folder to track it.
+Run `mdnight add-vault test [INSERT ABSOLUTE FILE PATH]` to the base directory of the folder to register it.
 
 Run `mdnight exclude test excluded` to add the `excluded` subdirectory to the exclusion list.
 
