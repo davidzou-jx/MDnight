@@ -10,7 +10,7 @@ The goal is to build a CLI which runs overnight that can keep the notes in an Ob
 
 This is a Python-based CLI which uses the git repos of the configured vaults to find changed files, then runs them through an LLM hosted by a local llama.cpp server to get the edited text, which is written back into the vault, and after everything is edited, a git commit is made.
 
-![[/Users/davidzjx/Documents/Projects/MDnight/hw9_planning/sys-diagram.png]]
+![System Diagram](/Users/davidzjx/Documents/Projects/MDnight/hw9_planning/sys-diagram.png)
 
 ## Tech Stack
 
